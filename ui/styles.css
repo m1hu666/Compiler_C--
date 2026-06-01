@@ -1,0 +1,177 @@
+:root {
+  /* 现代高级灰底色 */
+  --bg-page: #f1f5f9;
+  --bg-panel: #ffffff;
+  --border: #e2e8f0;
+  
+  /* 文本颜色分级 */
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  
+  /* 节点类型强调色 */
+  --color-root: #8b5cf6;   /* 优雅的紫色代表根源 */
+  --color-parent: #3b82f6; /* 干净的蓝色代表枝干 */
+  --color-leaf: #10b981;   /* 护眼的翠绿代表叶子 */
+  
+  /* 柔和阴影 */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Sora", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-page);
+  min-height: 100vh;
+}
+
+.hero { padding: 32px 8vw 20px; }
+.hero h1 { font-size: 2.2rem; margin: 8px 0; color: #0f172a; font-weight: 700; letter-spacing: -0.5px; }
+.subtitle { margin: 0; color: var(--text-muted); }
+
+.controls { padding: 0 8vw 20px; }
+.control-card {
+  background: var(--bg-panel);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.control-card h2 { margin: 0; font-size: 1.05rem; font-weight: 600; min-width: max-content; }
+input[type="file"] {
+  padding: 6px 12px; border: 1px dashed #cbd5e1; border-radius: 6px; cursor: pointer; background: #f8fafc;
+  color: var(--text-muted); transition: border-color 0.2s;
+}
+input[type="file"]:hover { border-color: var(--color-parent); }
+.file-status { color: var(--color-parent); font-weight: 600; font-size: 0.9rem; }
+
+.grid { padding: 0 8vw 40px; }
+.panel {
+  background: var(--bg-panel);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; min-height: 75vh;
+}
+
+.panel header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 24px; border-bottom: 1px solid var(--border); background: #f8fafc;
+}
+.panel h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.meta { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; display: flex; gap: 12px; }
+.meta-badge { background: #e2e8f0; padding: 2px 8px; border-radius: 12px; color: #475569; }
+
+.ast-toolbar {
+  display: flex; gap: 12px; padding: 12px 24px; background: #fff; border-bottom: 1px solid var(--border);
+}
+.ast-toolbar button {
+  border: 1px solid var(--border); background: #fff; border-radius: 6px;
+  padding: 6px 16px; font-weight: 500; font-size: 0.85rem; cursor: pointer; color: var(--text-muted); transition: all 0.2s;
+}
+.ast-toolbar button:hover { background: #f8fafc; color: var(--text-main); border-color: #94a3b8; box-shadow: var(--shadow-sm); }
+
+.ast-viewport { flex: 1; position: relative; background: #f8fafc; overflow: hidden; }
+.ast-canvas { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+
+/* 连线更干练 */
+.link { fill: none; stroke: #cbd5e1; stroke-width: 1.5px; }
+
+/* --- 节点卡片容器：极简主义 --- */
+.node-card {
+  position: relative;
+  background: var(--bg-panel);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  /* 预留左侧强调色的空间 */
+  border-left: 5px solid transparent; 
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  cursor: default;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.node-parent, .node-root { cursor: pointer; }
+.node-parent:hover, .node-root:hover { 
+  box-shadow: var(--shadow-hover); 
+  transform: translateY(-2px); 
+}
+
+/* 使用清爽的左边框来区分节点类型，而非整块背景上色 */
+.node-root { border-left-color: var(--color-root); }
+.node-parent { border-left-color: var(--color-parent); }
+.node-leaf { border-left-color: var(--color-leaf); background: #fdfdfd; }
+
+/* 内容区域 */
+.node-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 0;
+}
+
+.node-name {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 为“附带值”赋予类似代码块（Code Badge）的质感 */
+.node-text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* 徽章 (+ / -) */
+.node-badge {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.node-parent:hover .node-badge, .node-root:hover .node-badge {
+  border-color: var(--color-parent);
+  color: var(--color-parent);
+  transform: translateY(-50%) scale(1.1);
+}

@@ -1,0 +1,97 @@
+{
+	"configurations" : 
+	[
+		{
+			"abstractTargets" : [],
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-f040eec181a89de70dbe.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "CompilerProject",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "compiler_app::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-compiler_app-215ed8cb820658ec0f26.json",
+					"name" : "compiler_app",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "compiler_ir_api::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-compiler_ir_api-2a715bfc816cf450f755.json",
+					"name" : "compiler_ir_api",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "irgen_lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-irgen_lib-9be0a09b8f760bd525a9.json",
+					"name" : "irgen_lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "lexer_lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-lexer_lib-8702562c14f460ddb795.json",
+					"name" : "lexer_lib",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "parser_lib::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-parser_lib-98e14a6a20acbf33c54b.json",
+					"name" : "parser_lib",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "D:/TO-DO/Work/compiler/\u5927\u4f5c\u4e1a/compiler/build",
+		"source" : "D:/TO-DO/Work/compiler/\u5927\u4f5c\u4e1a/compiler"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 10
+	}
+}

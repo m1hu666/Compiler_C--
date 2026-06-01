@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AST Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <h1>AST Explorer</h1>
+    <p class="subtitle">Interactive, top-down visualizer for Abstract Syntax Trees.</p>
+  </header>
+
+  <section class="controls">
+    <div class="control-card">
+      <h2>Load Target</h2>
+      <input id="filePicker" type="file" accept=".ast.json" />
+      <div id="fileStatus" class="file-status">Waiting for file...</div>
+      <input id="folderPicker" type="file" webkitdirectory multiple style="display:none;" />
+    </div>
+  </section>
+
+  <main class="grid">
+    <section class="panel">
+      <header>
+        <h3>Abstract Syntax Tree View</h3>
+        <span class="meta" id="astMeta">Not Loaded</span>
+      </header>
+      <div class="ast-toolbar">
+        <button id="astZoomReset" type="button">Reset View</button>
+        <button id="astExpandAll" type="button">Expand All</button>
+        <button id="astCollapseAll" type="button">Collapse All</button>
+      </div>
+      <div class="ast-viewport">
+        <div id="astCanvas" class="ast-canvas"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

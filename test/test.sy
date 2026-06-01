@@ -1,0 +1,10 @@
+int _ ( int _1 , int _2 , int _3 )
+{
+    int _a = _1 % 100 , _b = _2 * _1 ;
+    ;
+    int _c = _3 - 200 ;
+    if ( _a < 0 ) { if ( _b < 0 ) { if ( _c < 0 ) { return - 111 ; } else { return - 112 ; } }
+                  else { if ( _c < 0 ) { return - 121 ; } else { return - 122 ; } } }
+    else { if ( _b < 0 ) { if ( _c < 0 ) { return 211 ; } else { return 212 ; } }
+           else { if ( _c < 0 ) { return 221 ; } else { return 222 ; } } }
+}

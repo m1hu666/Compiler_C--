@@ -1,0 +1,10 @@
+[Run] start
+[Run] lexer init
+[Run] lexical analyze complete
+[Run] lexer output written
+[Run] parser init
+[Run] parse complete
+[Run] AST written
+[Run] IR generator created
+[Run] IR generation complete
+[Run] IR output written
